@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maniora - Elevate Your Digital Presence</title>
+  <meta name="description"
+    content="Maniora specializes in premium software solutions, including website development, ERP systems, and mobile apps." />
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="coi-serviceworker.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div class="glass-bg"></div>
+
+  <nav class="main-nav">
+    <div class="nav-container">
+      <div class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="17 8 12 3 7 8" />
+          <line x1="12" y1="3" x2="12" y2="15" />
+        </svg>
+        <span>MANIORA</span>
+      </div>
+      <div class="nav-links">
+        <a href="#compress" class="active">Compress</a>
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#about">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero container">
+    <div class="hero-content">
+      <span class="badge">Privacy First</span>
+      <h1 id="heroTitle">Maniora Creative Suite</h1>
+      <p id="heroSubtitle" class="subtitle">Premium Digital Tools · 100% Client-Side · Unlimited Privacy</p>
+    </div>
+
+    <!-- Tool Navigation (Inside Hero) -->
+    <div class="tool-switcher-nav">
+      <div class="switcher-tabs">
+        <button class="switcher-btn active" data-tool="image">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <polyline points="21 15 16 10 5 21" />
+          </svg>
+          Image Compressor
+        </button>
+        <button class="switcher-btn" data-tool="video">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m22 8-6 4 6 4V8Z" />
+            <rect width="14" height="12" x="2" y="6" rx="2" ry="2" />
+          </svg>
+          Video to Audio
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Image Compressor View -->
+    <div id="imageTool" class="tool-view active">
+      <section class="drop-section">
+        <div id="dropzone" class="dropzone" onclick="document.getElementById('fileInput').click()">
+          <div class="dropzone-content">
+            <div class="icon-wrapper">
+              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+            </div>
+            <h3>Drag & Drop Images</h3>
+            <p>or click to browse your files</p>
+            <button class="btn btn-primary">Choose Files</button>
+          </div>
+          <input type="file" id="fileInput" multiple accept="image/*" hidden />
+        </div>
+      </section>
+
+      <!-- Settings Panel -->
+      <section class="controls-card">
+        <div class="settings-grid">
+          <div class="control-group">
+            <div class="label-row">
+              <label>Quality</label>
+              <span id="qualityValue" class="value-badge">80%</span>
+            </div>
+            <input type="range" id="quality" min="1" max="100" value="80" class="slider" />
+          </div>
+
+          <div class="control-group">
+            <label>Output Format</label>
+            <select id="outputType" class="select-input">
+              <option value="original">Auto (Original)</option>
+              <option value="jpeg">Convert to JPG</option>
+              <option value="png">Convert to PNG</option>
+              <option value="webp">Convert to WebP</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label>Max Width (px)</label>
+            <input type="number" id="maxWidth" class="number-input" value="1920" placeholder="e.g. 1920">
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="applySettings" class="btn btn-secondary">Apply Optimizations</button>
+        </div>
+      </section>
+
+      <div id="results" class="results-container"></div>
+
+      <!-- Download All -->
+      <div class="batch-actions" style="display:none;">
+        <button id="addMore" class="btn btn-outline">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          Add More
+        </button>
+        <button id="downloadAll" class="btn btn-success">
+          Download All
+        </button>
+        <button id="clearAll" class="btn btn-danger-outline">
+          Clear All
+        </button>
+      </div>
+    </div>
+
+    <!-- Video to Audio View -->
+    <div id="videoTool" class="tool-view">
+      <section class="drop-section">
+        <div id="videoDropzone" class="dropzone" onclick="document.getElementById('videoInput').click()">
+          <div class="dropzone-content">
+            <div class="icon-wrapper">
+              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+            </div>
+            <h3>Drag & Drop Video</h3>
+            <p>.mp4, .mov, .mkv, .avi and more</p>
+            <button class="btn btn-primary">Choose Video</button>
+          </div>
+          <input type="file" id="videoInput" multiple accept="video/*" hidden />
+        </div>
+      </section>
+
+      <!-- Video Settings Panel -->
+      <section class="controls-card">
+        <div class="settings-grid">
+          <div class="control-group">
+            <label>Audio Format</label>
+            <select id="audioFormat" class="select-input">
+              <option value="mp3">MP3 (Universal)</option>
+              <option value="m4a">AAC (Apple/Standard)</option>
+              <option value="wav">WAV (Lossless)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label>Target Bitrate</label>
+            <select id="audioBitrate" class="select-input">
+              <option value="320k">320kbps (Pro)</option>
+              <option value="256k">256kbps (High)</option>
+              <option value="192k">192kbps (Good)</option>
+              <option value="128k" selected>128kbps (Standard)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="ffmpegStatusContainer">
+          <!-- Dynamically populated by video-converter.js -->
+        </div>
+      </section>
+
+      <div id="videoResults" class="results-container"></div>
+
+      <!-- Video Batch Actions -->
+      <div id="videoBatchActions" class="batch-actions" style="display:none;">
+        <button id="addMoreVideos" class="btn btn-outline">Add More</button>
+        <button id="videoClearAll" class="btn btn-danger-outline">Clear All</button>
+      </div>
+    </div>
+
+    <!-- Features Section -->
+    <section id="features" class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">Engineered for Excellence</h2>
+        <p class="section-subtitle">Powerful features, zero compromises on quality or privacy.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-zap">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+          </div>
+          <h3>Lightning Fast</h3>
+          <p>Instant client-side optimization with zero upload delays.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-shield">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </div>
+          <h3>100% Private</h3>
+          <p>Your data stays on your device. We never see your images.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="icon-trending">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+              <polyline points="17 6 23 6 23 12" />
+            </svg>
+          </div>
+          <h3>Smart Compression</h3>
+          <p>Advanced algorithms for maximum quality at minimum size.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="icon-sparkles">
+              <path
+                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707.707" />
+            </svg>
+          </div>
+          <h3>Simple & Free</h3>
+          <p>No accounts, no fees. Just drag, drop, and you're done.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy Section -->
+    <section id="privacy" class="content-section">
+      <div class="privacy-container">
+        <div class="privacy-content">
+          <h2 class="section-title">Your Privacy is Our Core</h2>
+          <p>Unlike other image compressors, Maniora works entirely within your browser. <strong>Your images never
+              leave your computer.</strong> We don't upload them to a server, we don't store them, and we certainly
+            don't train AI models on them.</p>
+          <div class="privacy-stats">
+            <div class="p-stat">
+              <span class="p-val">0</span>
+              <span class="p-label">Servers</span>
+            </div>
+            <div class="p-stat">
+              <span class="p-val">100%</span>
+              <span class="p-label">Local</span>
+            </div>
+            <div class="p-stat">
+              <span class="p-val">0B</span>
+              <span class="p-label">Data Collected</span>
+            </div>
+          </div>
+        </div>
+        <div class="privacy-visual">
+          <div class="p-icon-large">
+            <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+              class="icon-secure">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="content-section">
+      <div class="about-card">
+        <h2 class="section-title">About MANIORA</h2>
+        <p>Maniora is a software solutions company dedicated to bridging digital vision and technical excellence. We
+          specialize in crafting high-performance websites, complex ERP platforms, and custom mobile applications that
+          empower businesses to reach their full potential.</p>
+        <p>Our tools, like this compressor, are built using modern web technologies to be fast, secure, and
+          user-centric. We believe in high-end software that respects user privacy and delivers measurable results.</p>
+        <div class="about-actions">
+          <a href="https://maniora.in" target="_blank" class="btn btn-primary">Visit our Website →</a>
+        </div>
+        <div class="about-footer">
+          <span class="built-with">Building the Future of Digital Experiences</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            <span>MANIORA</span>
+          </div>
+          <p>A software solutions company providing high-performance Web, Mobile, and ERP systems.</p>
+        </div>
+        <div class="footer-links-col">
+          <h4>Solution</h4>
+          <a href="#compress">Compressor</a>
+          <a href="#">Web Dev</a>
+          <a href="#">App Dev</a>
+          <a href="#">ERP Systems</a>
+        </div>
+        <div class="footer-links-col">
+          <h4>Privacy</h4>
+          <a href="#privacy">Security</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+        </div>
+        <div class="footer-links-col">
+          <h4>Company</h4>
+          <a href="https://maniora.in/about" target="_blank">About Us</a>
+          <a href="https://maniora.in/contact" target="_blank">Contact</a>
+          <p class="footer-contact">info@maniora.in</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 MANIORA Software Solutions. Engineered for Excellence.</p>
+        <div class="status-indicator">
+          <span class="status-dot"></span>
+          All systems operational
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
+  <button id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15" />
+    </svg>
+  </button>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
