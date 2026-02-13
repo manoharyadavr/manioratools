@@ -122,8 +122,8 @@ body {
 /* Hero Section */
 .hero {
   text-align: center;
-  padding-top: 40px;
-  /* Account for fixed nav */
+  padding-top: 80px;
+  /* Match fixed nav height */
   margin-bottom: 32px;
 }
 
